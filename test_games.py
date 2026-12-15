@@ -28,6 +28,7 @@ class GameTests(unittest.TestCase):
         self.check_action(model, state, WAIT, Verdict.SAFE)
         result = solve(model, state)
         self.assertEqual(result.policy[state], WAIT)
+        self.assertEqual(result.action_verdicts, {(0, 0): Verdict.UNSAFE, WAIT: Verdict.SAFE})
         self.assertTrue(exhaustive(model, state).safe)
         self.assertGreater(verify(model, state, result.policy, result.ranks)["edges"], 10)
 
@@ -37,6 +38,7 @@ class GameTests(unittest.TestCase):
         self.check_action(model, state, (0, 0), Verdict.SAFE)
         result = solve(model, state)
         self.assertEqual(result.policy[state], (0, 0))
+        self.assertEqual(result.action_verdicts, {(0, 0): Verdict.SAFE, WAIT: Verdict.UNSAFE})
         self.assertTrue(exhaustive(model, state).safe)
         stalled = model.outcomes(state, WAIT)[0]
         # Extending the horizon does not restore the closed arm.

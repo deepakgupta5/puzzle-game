@@ -22,6 +22,7 @@ class Result:
     frontier: int = 0
     reason: str = ""
     outcomes: int = 0
+    action_verdicts: dict = field(default_factory=dict)
 
 
 def solve(model, initial=None, max_states=100000, seconds=10, max_outcomes=1000000):
@@ -110,8 +111,17 @@ def solve(model, initial=None, max_states=100000, seconds=10, max_outcomes=10000
         verdict = Verdict.UNPROVEN
     else:
         verdict = Verdict.UNSAFE
+    action_verdicts = {}
+    for action in model.moves(initial):
+        children = graph.get(initial, {}).get(action)
+        if children and all(child in ranks for child in children):
+            action_verdicts[action] = Verdict.SAFE
+        elif not stop and not pending:
+            action_verdicts[action] = Verdict.UNSAFE
+        else:
+            action_verdicts[action] = Verdict.UNPROVEN
     return Result(verdict, len(graph), hits, policy, ranks, len(pending),
-                  stop or "reachable graph exhausted", outcomes)
+                  stop or "reachable graph exhausted", outcomes, action_verdicts)
 
 
 def state_key(state):

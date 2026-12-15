@@ -29,7 +29,9 @@ def main():
         print(json.dumps(dict(verdict=result.verdict, explored=result.explored,
                               cache_hits=result.hits, checked_policy=checked,
                               frontier=result.frontier, reason=result.reason,
-                              outcomes=result.outcomes), sort_keys=True))
+                              outcomes=result.outcomes,
+                              actions=[dict(action=a, verdict=v) for a, v in
+                                       sorted(result.action_verdicts.items())]), sort_keys=True))
     except (ValueError, KeyError, OSError) as error:
         parser.exit(1, str(error) + "\n")
 
