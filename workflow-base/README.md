@@ -1,8 +1,7 @@
 # Local workflow engine starting repository
 
 This offline Python and SQLite repository captures what the operator could know
-at a particular time and lets developers exercise three receiving systems. The
-engine that decides and executes the next action is the five-session project.
+at a particular time and lets developers exercise three receiving systems.
 Use Python 3.9+ with SQLite 3.25+ and run from the repository root.
 
 ## Start from a clean directory
@@ -67,5 +66,3 @@ python3 -m intake ingest scale.sqlite workload.jsonl
 This produces 21,000 records across 6,000 tenant-scoped cases with 1,000
 redeliveries. Copies vary identifiers and arrival order. They exercise volume
 and replay. The six underlying scenarios supply the semantic diversity.
-
-See PLAN.md for the five sessions and exit evidence.
