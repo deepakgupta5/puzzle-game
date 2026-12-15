@@ -50,7 +50,7 @@ class CheckerTests(unittest.TestCase):
             pending.extend(model.outcomes(state, result.policy[state]))
 
     def test_buffer_reservation_blocks_second_arm(self):
-        model = replace(line(), reach=((0, 1, 2), (0, 1, 2)), durations=(1, 1))
+        model = replace(line(), reach=((0, 1, 2), (0, 1, 2)), durations=(1, 1), arm_until=())
         state = model.outcomes(model.initial(), (0, 0))[0]
         self.assertNotIn((1, 1), model.moves(state))
 

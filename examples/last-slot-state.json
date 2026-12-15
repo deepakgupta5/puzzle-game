@@ -1,0 +1,24 @@
+{
+  "locations": [
+    0,
+    -1
+  ],
+  "steps": [
+    0,
+    0
+  ],
+  "carrying": [
+    -1,
+    1
+  ],
+  "remaining": [
+    0,
+    1
+  ],
+  "retries": [
+    1,
+    1
+  ],
+  "faults": 0,
+  "time": 0
+}

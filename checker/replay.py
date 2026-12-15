@@ -3,6 +3,11 @@
 
 def check_state(model, state):
     parts = len(model.routes)
+    vectors = (state.locations, state.steps, state.retries, state.carrying, state.remaining)
+    if any(type(v) is not tuple or any(type(n) is not int for n in v) for v in vectors):
+        raise ValueError("state vectors must contain integers")
+    if type(state.time) is not int or type(state.faults) is not int:
+        raise ValueError("clock and fault count must be integers")
     arms = len(model.reach)
     if not (len(state.locations) == len(state.steps) == len(state.retries) == parts):
         raise ValueError("wrong part vector length")
@@ -30,6 +35,14 @@ def check_state(model, state):
     for held, time_left in zip(state.carrying, state.remaining):
         if not -1 <= held < parts or (held == -1) != (time_left == 0) or time_left < 0:
             raise ValueError("invalid arm")
+    for arm, held in enumerate(state.carrying):
+        if state.remaining[arm] > model.durations[arm] + model.repair_delay:
+            raise ValueError("arm timer exceeds fault bound")
+        if held >= 0:
+            route = model.routes[held]
+            step = state.steps[held]
+            if route[step] not in model.reach[arm] or route[step + 1] not in model.reach[arm]:
+                raise ValueError("held part outside arm reach")
     if any(used[n] > capacity for n, capacity in enumerate(model.capacities)):
         raise ValueError("capacity exceeded")
 
@@ -37,12 +50,26 @@ def check_state(model, state):
 def check_step(model, before, action, after):
     check_state(model, before)
     check_state(model, after)
+    if (type(action) is not tuple or len(action) != 2
+            or any(type(n) is not int for n in action)):
+        raise ValueError("invalid action")
+    if before.time >= model.horizon:
+        raise ValueError("action beyond completion horizon")
+    if all(step == len(route) - 1 for step, route in zip(before.steps, model.routes)):
+        raise ValueError("action after completion")
     arm, part = action
+    if action != (-1, -1) and not (0 <= arm < len(model.reach) and 0 <= part < len(model.routes)):
+        raise ValueError("invalid action")
     if arm >= 0:
+        cutoff = model.arm_until[arm]
+        if cutoff >= 0 and before.time >= cutoff:
+            raise ValueError("pickup after arm cutoff")
         if before.carrying[arm] != -1 or before.locations[part] < 0:
             raise ValueError("pickup unavailable")
         route = model.routes[part]
         source = before.locations[part]
+        if before.steps[part] + 1 >= len(route):
+            raise ValueError("completed part cannot be picked up")
         target = route[before.steps[part] + 1]
         if source not in model.reach[arm] or target not in model.reach[arm]:
             raise ValueError("unreachable handoff")
@@ -87,11 +114,12 @@ def check_step(model, before, action, after):
                 raise ValueError("unrelated part changed")
             continue
         next_step = before.steps[p] + 1
-        allowed = {(next_step, before.retries[p])}
-        if (route[next_step] == model.inspection and before.retries[p]
-                and next_step + 1 < len(route) and route[next_step + 1] == model.rework):
-            repeated = route.index(model.inspection, next_step + 1)
-            allowed = {(next_step, before.retries[p] - 1), (repeated, before.retries[p])}
+        passed = next_step
+        while passed + 1 < len(route) and route[passed] == model.inspection and route[passed + 1] == model.rework:
+            passed = route.index(model.inspection, passed + 1)
+        allowed = {(passed, before.retries[p])}
+        if passed != next_step and before.retries[p] > 0:
+            allowed.add((next_step, before.retries[p] - 1))
         if (after.steps[p], after.retries[p]) not in allowed:
             raise ValueError("invalid inspection outcome")
         if after.locations[p] != route[next_step]:

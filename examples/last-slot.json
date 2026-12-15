@@ -1,0 +1,52 @@
+{
+  "capacities": [
+    1,
+    1,
+    1,
+    2,
+    1
+  ],
+  "routes": [
+    [
+      0,
+      1,
+      2,
+      1,
+      2,
+      3
+    ],
+    [
+      4,
+      2,
+      1,
+      2,
+      3
+    ]
+  ],
+  "reach": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      2,
+      3,
+      4
+    ]
+  ],
+  "durations": [
+    1,
+    1
+  ],
+  "inspection": 2,
+  "rework": 1,
+  "retry_limit": 1,
+  "fault_limit": 0,
+  "repair_delay": 2,
+  "horizon": 30,
+  "arm_until": [
+    -1,
+    -1
+  ]
+}
