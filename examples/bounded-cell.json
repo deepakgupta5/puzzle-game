@@ -1,0 +1,12 @@
+{
+ "capacities": [2,1,2],
+ "routes": [[0,1,2],[0,1,2]],
+ "reach": [[0,1,2]],
+ "durations": [1],
+ "inspection": -1,
+ "rework": -1,
+ "retry_limit": 0,
+ "fault_limit": 1,
+ "repair_delay": 2,
+ "horizon": 12
+}
