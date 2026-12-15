@@ -1,0 +1,6 @@
+{
+  "capacity": {"infeed": 3, "fixture": 1, "buffer": 1, "inspection": 1, "outfeed": 3},
+  "reach": {"loader": ["infeed","fixture","buffer"], "finisher": ["buffer","inspection","outfeed"]},
+  "routes": {"A": ["infeed","fixture","buffer","inspection","outfeed"], "B": ["infeed","buffer","inspection","outfeed"]},
+  "parts": {"A1": {"product":"A","location":"infeed"}, "B1": {"product":"B","location":"infeed"}, "A2": {"product":"A","location":"infeed"}}
+}

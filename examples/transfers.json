@@ -1,0 +1,13 @@
+[
+ [0,"loader","A1","fixture",2],
+ [2,"loader","A1","buffer",2],
+ [4,"finisher","A1","inspection",3],
+ [4,"loader","B1","buffer",2],
+ [6,"loader","A2","fixture",2],
+ [7,"finisher","A1","outfeed",2],
+ [9,"finisher","B1","inspection",2],
+ [9,"loader","A2","buffer",2],
+ [11,"finisher","B1","outfeed",2],
+ [13,"finisher","A2","inspection",2],
+ [15,"finisher","A2","outfeed",2]
+]
