@@ -1,8 +1,11 @@
 # Interlocking Puzzle Designer
 
 Design connected voxel pieces, search for the shortest sequence that frees an
-individual piece, and replay the solution in a local browser. Python 3.9+
-and the standard library are sufficient. The project uses the MIT licence.
+individual piece, and replay the solution in a local browser. The solver,
+designer, brute-force oracle and replay checker use Python 3.9+ and its
+standard library. The offline player and viewer use HTML, JavaScript and
+Canvas. Puzzle layouts and move logs use JSON. Node is optional for running
+the JavaScript tests. The project uses the MIT licence.
 
 The four-piece example fills a 4 by 4 by 4 cube. No piece can make an initial
 slide alone. Moving A and D together one space along positive Y lets C exit
@@ -47,8 +50,11 @@ and reports incomplete if a later stage stalls.
 
 The seeded generator grows connected partitions of a solid cube and transfers
 boundary voxels while preserving connectivity. It ranks candidates by proved
-first-removal distance within the specified span. There is no ten-move claim
-for the supplied example.
+first-removal distance within the specified span. In the six-piece seed-17 command above, all ten
+candidates allow a first removal in one move. The top candidate lets A exit
+along positive X. Replay checks that this move is legal. It does not certify
+that shorter solutions are impossible for a harder puzzle. Translation
+normalization alone does not bound the gaps between pieces.
 
 ## Play the puzzle
 
