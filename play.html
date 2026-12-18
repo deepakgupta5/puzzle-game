@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interlocking puzzle player</title>
+<style>
+*{box-sizing:border-box}body{font:16px system-ui;background:#faf8f2;color:#202832;max-width:1000px;margin:2rem auto;padding:0 1rem}
+main{display:grid;grid-template-columns:2fr 1fr;gap:1rem}canvas{background:#eeeae1;width:100%;height:auto;border-radius:8px}
+button,select,input{font:inherit}button{margin:.2rem;padding:.4rem .65rem}fieldset{margin:.6rem 0;border:1px solid #aaa}
+label{display:inline-block;margin:.3rem}output{display:block;margin:1rem 0;font-weight:600}
+@media(max-width:680px){main{grid-template-columns:1fr}}
+</style>
+<h1>Interlocking puzzle player</h1>
+<p>Slide pieces together or take one piece out along a clear axis. Leave one piece on the board to finish.</p>
+<label>Load puzzle JSON <input type="file" id="load" accept=".json"></label>
+<main><section><canvas width="860" height="500" aria-label="Current puzzle"></canvas>
+<label>Rotate view <input type="range" id="rotation" min="0" max="360" value="35"></label>
+</section><section>
+<fieldset><legend>Moving pieces</legend><div id="pieces"></div></fieldset>
+<label>Direction <select id="axis"><option>+X</option><option>-X</option><option>+Y</option><option>-Y</option><option>+Z</option><option>-Z</option></select></label>
+<label>Slide distance <input type="number" min="1" max="4" value="1" id="length"></label>
+<div><button id="slide">Slide</button><button id="exit">Remove piece</button></div>
+<div><button id="undo">Undo</button><button id="redo">Redo</button></div>
+<button id="save">Save move log</button>
+<output id="status" aria-live="polite"></output>
+</section></main>
+<script src="game.js"></script><script src="render.js"></script><script src="player.js"></script></html>

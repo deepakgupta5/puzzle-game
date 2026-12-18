@@ -49,3 +49,22 @@ The seeded generator grows connected partitions of a solid cube and transfers
 boundary voxels while preserving connectivity. It ranks candidates by proved
 first-removal distance within the specified span. There is no ten-move claim
 for the supplied example.
+
+## Play the puzzle
+
+Open play.html directly in your browser. The four-piece interlock is loaded
+at startup. Select one or more pieces, choose a direction, and slide them
+together. Remove a single piece when its whole exit path is clear. The
+player uses span 2. After each removal the displacement origin resets.
+Undo and redo revisit earlier positions. A successful move after undo starts
+a new path. Save move log exports the path up to the displayed position.
+
+To check an exported path for the built-in board:
+
+```bash
+python3 -m puzzle replay examples/interlock.json moves.json --span 2
+```
+
+Load another puzzle JSON to play a different board. The player and viewer
+both run offline. With Node installed, run the player rule tests with
+`node --test test_game.js`.
